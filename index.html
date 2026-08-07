@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahendra Chowdary Voleti — Backend Systems Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1420;
+    --bg-panel:#101D2E;
+    --bg-panel-alt:#152437;
+    --bg-elevated:#182940;
+    --border:#213448;
+    --border-soft:#1B2C40;
+    --text:#E8EDF3;
+    --text-muted:#8CA0B5;
+    --text-dim:#5E7488;
+    --amber:#E8A33D;
+    --amber-dim:#8A6428;
+    --cyan:#52D6C6;
+    --cyan-dim:#2B6B62;
+    --green:#5FD08A;
+    --mono:'JetBrains Mono', ui-monospace, monospace;
+    --sans:'Inter', -apple-system, sans-serif;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, black 0%, transparent 70%);
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;position:relative;z-index:1;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    color:var(--cyan);
+    display:flex;align-items:center;gap:8px;
+    text-transform:lowercase;
+  }
+  .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(95,208,138,0.15);
+    flex-shrink:0;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  .dot.amber{background:var(--amber);box-shadow:0 0 0 3px rgba(232,163,61,0.15);animation:none;}
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.45;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,20,32,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .brand{
+    font-family:var(--mono);font-weight:600;font-size:15px;color:var(--text);
+    display:flex;align-items:center;gap:8px;
+  }
+  .brand span{color:var(--text-dim);}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{
+    font-family:var(--mono);font-size:13px;color:var(--text-muted);
+    padding:6px 2px;border-bottom:1px solid transparent;
+    transition:color .15s, border-color .15s;
+  }
+  nav.links a:hover, nav.links a:focus-visible{color:var(--text);border-color:var(--cyan);}
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:500;
+    padding:9px 16px;border-radius:6px;
+    border:1px solid var(--border);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s, border-color .15s, background .15s;
+  }
+  .btn:hover, .btn:focus-visible{transform:translateY(-1px);border-color:var(--cyan);}
+  .btn-primary{
+    background:var(--amber);color:#1A1000;border-color:var(--amber);font-weight:600;
+  }
+  .btn-primary:hover{background:#f0ae4c;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:2px;}
+  .navmenu-mobile{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 60px;position:relative;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;}
+  .status-line{
+    font-family:var(--mono);font-size:12.5px;color:var(--text-dim);
+    margin-bottom:22px;display:flex;gap:18px;flex-wrap:wrap;
+  }
+  .status-line b{color:var(--green);font-weight:500;}
+  h1.headline{
+    font-family:var(--sans);
+    font-weight:800;
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+  h1.headline em{
+    font-style:normal;
+    background:linear-gradient(90deg, var(--amber), var(--cyan));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{
+    font-size:17px;color:var(--text-muted);max-width:52ch;margin-bottom:30px;
+  }
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:38px;}
+  .metrics{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  }
+  .metric{
+    padding:16px 14px;border-right:1px solid var(--border);background:var(--bg-panel);
+  }
+  .metric:last-child{border-right:none;}
+  .metric .num{font-family:var(--mono);font-weight:700;font-size:20px;color:var(--amber);}
+  .metric .lbl{font-size:11.5px;color:var(--text-dim);margin-top:4px;letter-spacing:0.02em;}
+
+  /* ---------- topology diagram ---------- */
+  .topo-panel{
+    background:var(--bg-panel);border:1px solid var(--border);border-radius:14px;
+    padding:20px;position:relative;
+  }
+  .topo-head{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--mono);font-size:11.5px;color:var(--text-dim);margin-bottom:6px;
+    padding-bottom:12px;border-bottom:1px solid var(--border-soft);
+  }
+  .topo-head .live{display:flex;align-items:center;gap:6px;color:var(--green);}
+  svg.topo{width:100%;height:auto;display:block;}
+  .node-label{font-family:var(--mono);font-size:10.5px;fill:var(--text-muted);}
+  .node-label.main{fill:var(--text);font-weight:600;font-size:11px;}
+  .edge{stroke:var(--border);stroke-width:1.5;fill:none;}
+  .packet{fill:var(--cyan);}
+  .packet2{fill:var(--amber);}
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:74px 0;border-top:1px solid var(--border-soft);}
+  .section-head{margin-bottom:40px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-0.01em;}
+  .section-head p{color:var(--text-muted);margin-top:10px;max-width:60ch;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .job{
+    border:1px solid var(--border);border-radius:12px;background:var(--bg-panel);
+    margin-bottom:20px;overflow:hidden;
+  }
+  .job-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
+    padding:20px 24px;flex-wrap:wrap;border-bottom:1px solid var(--border-soft);
+  }
+  .job-route{font-family:var(--mono);font-size:13.5px;color:var(--cyan);word-break:break-all;}
+  .job-route .verb{color:var(--amber);font-weight:600;margin-right:6px;}
+  .job-name{font-size:19px;font-weight:700;margin-top:6px;}
+  .job-meta{font-size:13px;color:var(--text-muted);margin-top:4px;}
+  .status-pill{
+    font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.04em;
+    padding:5px 10px;border-radius:20px;display:flex;align-items:center;gap:6px;
+    white-space:nowrap;height:fit-content;
+  }
+  .status-pill.active{background:rgba(95,208,138,0.1);color:var(--green);border:1px solid rgba(95,208,138,0.3);}
+  .status-pill.archived{background:rgba(140,160,181,0.08);color:var(--text-muted);border:1px solid var(--border);}
+  .job-body{padding:20px 24px;}
+  .job-body ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+  .job-body li{
+    font-size:14.5px;color:var(--text);padding-left:20px;position:relative;
+  }
+  .job-body li::before{
+    content:"→";position:absolute;left:0;color:var(--amber);font-family:var(--mono);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);font-size:11.5px;color:var(--text-muted);
+    border:1px solid var(--border);padding:4px 10px;border-radius:5px;background:var(--bg-panel-alt);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .module{
+    border:1px solid var(--border);border-radius:12px;padding:20px;background:var(--bg-panel);
+  }
+  .module h3{
+    font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:0.04em;
+    margin-bottom:14px;text-transform:uppercase;display:flex;align-items:center;gap:8px;
+  }
+  .module h3::before{content:"//";color:var(--text-dim);}
+  .module .tags{gap:7px;}
+  .module .tag{background:var(--bg-panel-alt);}
+
+  /* ---------- PROJECTS ---------- */
+  .project{
+    border:1px solid var(--border);border-radius:12px;background:var(--bg-panel);
+    padding:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;
+  }
+  .project h3{font-size:20px;font-weight:700;margin-bottom:4px;}
+  .project .sub{font-family:var(--mono);font-size:12px;color:var(--text-dim);margin-bottom:16px;}
+  .project p{color:var(--text-muted);font-size:14.5px;margin-bottom:16px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .stat{border:1px solid var(--border-soft);border-radius:8px;padding:14px;background:var(--bg-panel-alt);}
+  .stat .num{font-family:var(--mono);font-weight:700;color:var(--amber);font-size:22px;}
+  .stat .lbl{font-size:11.5px;color:var(--text-dim);margin-top:2px;}
+
+  /* ---------- EDUCATION / CERTS ---------- */
+  .edu-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;}
+  .card{border:1px solid var(--border);border-radius:12px;padding:24px;background:var(--bg-panel);}
+  .card h3{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:16px;}
+  .edu-item + .edu-item{margin-top:16px;padding-top:16px;border-top:1px solid var(--border-soft);}
+  .edu-item .deg{font-weight:700;font-size:15px;}
+  .edu-item .school{color:var(--text-muted);font-size:13.5px;margin-top:2px;}
+  .edu-item .yr{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);margin-top:4px;}
+  .cert{display:flex;gap:10px;font-size:13.5px;color:var(--text);padding:10px 0;border-bottom:1px solid var(--border-soft);}
+  .cert:last-child{border-bottom:none;}
+  .cert .ok{color:var(--green);font-family:var(--mono);flex-shrink:0;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{border-top:1px solid var(--border-soft);padding:56px 0 40px;}
+  .contact-panel{
+    border:1px solid var(--border);border-radius:14px;background:var(--bg-panel);
+    padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+  }
+  .contact-panel h2{font-size:26px;font-weight:800;margin-bottom:8px;}
+  .contact-panel p{color:var(--text-muted);font-size:14.5px;}
+  .contact-links{display:flex;gap:12px;flex-wrap:wrap;}
+  .fine{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    margin-top:28px;font-family:var(--mono);font-size:11.5px;color:var(--text-dim);
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .metric:nth-child(2){border-right:none;}
+    nav.links{display:none;}
+    .project{grid-template-columns:1fr;}
+    .edu-grid{grid-template-columns:1fr;}
+    .contact-panel{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">mv<span>://</span>portfolio</div>
+    <nav class="links">
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#education">education</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <a class="btn btn-primary" href="Mahendra_Voleti_Resume.pdf" download>↓ résumé</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="hero-grid">
+      <div>
+        <div class="status-line">
+          <span class="eyebrow"><span class="dot"></span>service://mahendra-chowdary-voleti</span>
+        </div>
+        <h1 class="headline">Backend systems that <em>don't go down.</em></h1>
+        <p class="lead">Software Engineer II designing Java &amp; Kotlin Spring Boot microservices, event-driven data pipelines, and cloud-native architecture — built to stay reliable, observable, and fast at enterprise scale.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:mahendravarahi@gmail.com">Email me</a>
+          <a class="btn" href="https://www.linkedin.com/in/mahendrachowdaryvoleti28" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="tel:+18182932695">(818) 293-2695</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="num">5+ yrs</div><div class="lbl">EXPERIENCE</div></div>
+          <div class="metric"><div class="num">99.95%</div><div class="lbl">UPTIME DELIVERED</div></div>
+          <div class="metric"><div class="num">−40%</div><div class="lbl">INCIDENT RESOLUTION TIME</div></div>
+          <div class="metric"><div class="num">LA, CA</div><div class="lbl">BASED IN</div></div>
+        </div>
+      </div>
+
+      <div class="topo-panel">
+        <div class="topo-head">
+          <span>service_mesh.topology</span>
+          <span class="live"><span class="dot"></span>live</span>
+        </div>
+        <svg class="topo" viewBox="0 0 380 300" xmlns="http://www.w3.org/2000/svg">
+          <!-- edges -->
+          <path id="edge1" class="edge" d="M190,150 C140,110 100,90 60,60" />
+          <path id="edge2" class="edge" d="M190,150 C250,110 300,90 330,55" />
+          <path id="edge3" class="edge" d="M190,150 C140,190 90,220 55,250" />
+          <path id="edge4" class="edge" d="M190,150 C250,190 300,220 335,245" />
+          <path id="edge5" class="edge" d="M190,150 L190,60" />
+          <!-- nodes -->
+          <circle cx="190" cy="150" r="26" fill="var(--bg-elevated)" stroke="var(--amber)" stroke-width="2"/>
+          <text x="190" y="146" text-anchor="middle" class="node-label main">Java /</text>
+          <text x="190" y="158" text-anchor="middle" class="node-label main">Kotlin</text>
+
+          <circle cx="60" cy="60" r="20" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="60" y="64" text-anchor="middle" class="node-label">Spring</text>
+
+          <circle cx="330" cy="55" r="20" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="330" y="59" text-anchor="middle" class="node-label">Kafka</text>
+
+          <circle cx="55" cy="250" r="20" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="55" y="254" text-anchor="middle" class="node-label">Azure/K8s</text>
+
+          <circle cx="335" cy="245" r="20" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="335" y="249" text-anchor="middle" class="node-label">React</text>
+
+          <circle cx="190" cy="60" r="20" fill="var(--bg-elevated)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="190" y="64" text-anchor="middle" class="node-label">Postgres</text>
+
+          <!-- animated packets -->
+          <circle class="packet" r="3.5">
+            <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+              <mpath href="#edge2"/>
+            </animateMotion>
+          </circle>
+          <circle class="packet2" r="3.5">
+            <animateMotion dur="2.6s" repeatCount="indefinite" rotate="auto" begin="0.4s">
+              <mpath href="#edge3"/>
+            </animateMotion>
+          </circle>
+          <circle class="packet" r="3.5">
+            <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto" begin="1s">
+              <mpath href="#edge5"/>
+            </animateMotion>
+          </circle>
+          <circle class="packet2" r="3.5">
+            <animateMotion dur="2.9s" repeatCount="indefinite" rotate="auto" begin="0.7s">
+              <mpath href="#edge4"/>
+            </animateMotion>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>registry.list()</div>
+      <h2>Experience</h2>
+      <p>Every role below, framed as it actually runs in production — a registered service with a status, a route, and a set of measurable outcomes.</p>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <div class="job-route"><span class="verb">GET</span>/general-motors/software-engineer-ii</div>
+          <div class="job-name">General Motors</div>
+          <div class="job-meta">Feb 2025 — Present · Los Angeles, CA</div>
+        </div>
+        <div class="status-pill active"><span class="dot"></span>ACTIVE</div>
+      </div>
+      <div class="job-body">
+        <ul>
+          <li>Architected cloud-native microservices in Java, Kotlin, and Spring Boot for enterprise communication platforms, improving reliability and observability.</li>
+          <li>Designed Kafka + PostgreSQL event-driven pipelines handling high-throughput, multi-channel real-time data.</li>
+          <li>Built React frontend integrations for consistent omni-channel experiences across chat, IVR, and third-party platforms.</li>
+          <li>Directed Azure + Kubernetes + CI/CD deployment strategy, reducing deployment failures and improving release consistency.</li>
+          <li>Raised production uptime to <strong>99.95%</strong> by strengthening logging, monitoring, and alerting; cut incident resolution time by <strong>40%</strong>.</li>
+          <li>Improved CI/CD pipeline efficiency with GitHub Actions and Jenkins, reducing deployment cycle time by <strong>30%</strong>.</li>
+          <li>Mentored engineers on the product team and led roadmap planning aligned to business requirements.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">Spring Boot</span>
+          <span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">Cosmos DB</span>
+          <span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">React</span><span class="tag">CI/CD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <div class="job-route"><span class="verb">GET</span>/elevance-health/software-engineer</div>
+          <div class="job-name">Elevance Health</div>
+          <div class="job-meta">May 2024 — Feb 2025 · Los Angeles, CA</div>
+        </div>
+        <div class="status-pill archived">ARCHIVED</div>
+      </div>
+      <div class="job-body">
+        <ul>
+          <li>Developed Spring Boot microservices for healthcare data platforms with REST and GraphQL APIs.</li>
+          <li>Built Kafka event-driven pipelines for asynchronous processing across high-volume healthcare workflows.</li>
+          <li>Tuned PostgreSQL queries, improving response times by <strong>35%</strong> on critical backend services.</li>
+          <li>Implemented OAuth2, JWT, and RBAC, strengthening security posture for HIPAA compliance.</li>
+          <li>Reduced ETL processing time by <strong>30%</strong>, improving availability of analytics data.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST</span>
+          <span class="tag">GraphQL</span><span class="tag">Kafka</span><span class="tag">PostgreSQL</span>
+          <span class="tag">OAuth2</span><span class="tag">HIPAA</span><span class="tag">GCP</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-head">
+        <div>
+          <div class="job-route"><span class="verb">GET</span>/cognizant/software-engineer</div>
+          <div class="job-name">Cognizant</div>
+          <div class="job-meta">May 2020 — Jul 2023 · Hyderabad, India</div>
+        </div>
+        <div class="status-pill archived">ARCHIVED</div>
+      </div>
+      <div class="job-body">
+        <ul>
+          <li>Developed foundational Java + Spring Boot microservices for enterprise banking systems.</li>
+          <li>Designed REST APIs and SQL schemas with normalization and query optimization.</li>
+          <li>Secured services with OAuth2 and JWT; tested with JUnit and Mockito.</li>
+          <li>Improved backend processing efficiency by <strong>25%</strong> through query tuning on transaction workflows.</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">REST APIs</span>
+          <span class="tag">SQL</span><span class="tag">JUnit</span><span class="tag">Mockito</span><span class="tag">OAuth2</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>modules.installed()</div>
+      <h2>Skills</h2>
+      <p>Grouped by what each module does in a real system — not just a wall of keywords.</p>
+    </div>
+    <div class="modules">
+      <div class="module">
+        <h3>Languages &amp; Frameworks</h3>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">Spring Boot</span>
+          <span class="tag">Hibernate</span><span class="tag">Python</span><span class="tag">FastAPI</span>
+          <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3>Cloud &amp; DevOps</h3>
+        <div class="tags">
+          <span class="tag">Azure</span><span class="tag">AWS</span><span class="tag">GCP</span>
+          <span class="tag">Kubernetes</span><span class="tag">Docker</span><span class="tag">Terraform</span>
+          <span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3>Data &amp; Messaging</h3>
+        <div class="tags">
+          <span class="tag">Kafka</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+          <span class="tag">MongoDB</span><span class="tag">Cassandra</span><span class="tag">Redis</span>
+          <span class="tag">Cosmos DB</span><span class="tag">ClickHouse</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3>Security &amp; Compliance</h3>
+        <div class="tags">
+          <span class="tag">OAuth2</span><span class="tag">JWT</span><span class="tag">OIDC</span>
+          <span class="tag">SonarQube</span><span class="tag">Checkmarx</span><span class="tag">HIPAA</span>
+          <span class="tag">GDPR</span><span class="tag">SOC2</span><span class="tag">PCI</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3>Testing &amp; Quality</h3>
+        <div class="tags">
+          <span class="tag">JUnit</span><span class="tag">PyTest</span><span class="tag">Mockito</span>
+          <span class="tag">Jest</span><span class="tag">Cypress</span><span class="tag">Selenium</span><span class="tag">Postman</span>
+        </div>
+      </div>
+      <div class="module">
+        <h3>Delivery &amp; Collaboration</h3>
+        <div class="tags">
+          <span class="tag">Agile</span><span class="tag">Scrum</span><span class="tag">JIRA</span>
+          <span class="tag">Confluence</span><span class="tag">ServiceNow</span><span class="tag">Mentoring</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>deployments.recent()</div>
+      <h2>Projects</h2>
+    </div>
+    <div class="project">
+      <div>
+        <h3>CodeCritic AI</h3>
+        <div class="sub">// AI-powered code review platform</div>
+        <p>An intelligent code analysis platform that automates GitHub repository reviews using OpenAI GPT models — flagging security vulnerabilities, bugs, and quality issues automatically instead of relying on manual review alone.</p>
+        <div class="tags">
+          <span class="tag">FastAPI</span><span class="tag">Python 3.8</span><span class="tag">SQLAlchemy</span>
+          <span class="tag">PostgreSQL</span><span class="tag">OpenAI GPT-4 API</span><span class="tag">GitHub OAuth</span>
+          <span class="tag">Next.js 14</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">−80%</div><div class="lbl">MANUAL REVIEW TIME</div></div>
+        <div class="stat"><div class="num">85%</div><div class="lbl">ISSUE DETECTION ACCURACY</div></div>
+        <div class="stat"><div class="num">50+</div><div class="lbl">REPOS PROCESSED</div></div>
+        <div class="stat"><div class="num">100K</div><div class="lbl">LINES OF CODE ANALYZED</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>credentials.verify()</div>
+      <h2>Education &amp; Certifications</h2>
+    </div>
+    <div class="edu-grid">
+      <div class="card">
+        <h3>Education</h3>
+        <div class="edu-item">
+          <div class="deg">Master's in Computer Engineering</div>
+          <div class="school">California State University, Northridge</div>
+          <div class="yr">2023 — 2025</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Certifications</h3>
+        <div class="cert"><span class="ok">✓</span>AWS Certified Cloud Practitioner</div>
+        <div class="cert"><span class="ok">✓</span>GCP Cloud Digital Leader</div>
+        <div class="cert"><span class="ok">✓</span>HackerRank / LeetCode Verified — SQL &amp; DSA</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div>
+        <h2>Let's talk.</h2>
+        <p>Open to Java Full Stack Developer roles — reach out any time.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:mahendravarahi@gmail.com">mahendravarahi@gmail.com</a>
+        <a class="btn" href="tel:+18182932695">(818) 293-2695</a>
+        <a class="btn" href="Mahendra_Voleti_Resume.pdf" download>↓ Résumé (PDF)</a>
+      </div>
+    </div>
+    <div class="fine">
+      <span>© 2026 Mahendra Chowdary Voleti</span>
+      <span>Los Angeles, CA · build v5.2 · status: hireable</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
